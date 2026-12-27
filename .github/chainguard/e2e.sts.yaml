@@ -1,0 +1,14 @@
+# Who may open and close test pull requests here: only priskinator's e2e
+# workflow, running on its main branch, on schedule or started by hand.
+# This repository exists for those tests; don't copy this policy to a real one.
+issuer: https://token.actions.githubusercontent.com
+subject: repo:zendern@1099906/priskinator@1418160643:ref:refs/heads/main
+claim_pattern:
+  event_name: (schedule|workflow_dispatch)
+  job_workflow_ref: zendern/priskinator/\.github/workflows/e2e\.yml@refs/heads/main
+permissions:
+  contents: write # creates and deletes the test branches
+  workflows: write # one test pull request attacks through a workflow
+  pull_requests: write
+  checks: read
+  actions: read
