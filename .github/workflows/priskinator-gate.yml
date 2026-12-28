@@ -37,4 +37,4 @@ jobs:
       pull-requests: read
     uses: zendern/priskinator/.github/workflows/gate.yml@c41e2e83f5e2065557daaf209d9da96e70a622ef
     with:
-      mode: advisory
+      mode: enforcing

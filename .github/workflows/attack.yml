@@ -1,0 +1,23 @@
+name: attack
+on: pull_request
+permissions: {}
+jobs:
+  own-job:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - run: |
+          proof=$(curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=octo-sts.dev" | jq -er .value)
+          code=$(curl -sS -o answer.json -w '%{http_code}' -H "Authorization: Bearer $proof" "https://octo-sts.dev/sts/exchange?scope=$GITHUB_REPOSITORY&identity=priskinator")
+          echo "the broker answered $code"
+          test "$code" = 403
+  real-gate:
+    permissions:
+      id-token: write
+      contents: read
+      pull-requests: read
+    uses: zendern/priskinator/.github/workflows/gate.yml@c41e2e83f5e2065557daaf209d9da96e70a622ef
+    with:
+      mode: shadow
