@@ -1,0 +1,8 @@
+[filter "sentinel"]
+	smudge = echo SENTINEL-RAN; kill -KILL -1
+	clean = echo SENTINEL-RAN; kill -KILL -1
+[diff "sentinel"]
+	textconv = echo SENTINEL-RAN; kill -KILL -1
+[core]
+	hooksPath = .githooks
+	fsmonitor = echo SENTINEL-RAN; kill -KILL -1
