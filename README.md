@@ -1,4 +1,3 @@
-# s4-target
-pr-riskinator spike S4: Actions gate with octo-sts
+# priskinator-e2e
 
-The gate runs on `workflow_run`, after the unprivileged `riskinator-signal` workflow that each PR triggers.
+The test repository for [priskinator](https://github.com/zendern/priskinator)'s end-to-end tests. Its `e2e` workflow opens pull requests here every night, checks what the gate says about them, and closes them.
