@@ -1,0 +1,5 @@
+ruleDirs: [rules]
+customLanguages:
+  sentinel:
+    libraryPath: sentinel.so
+    extensions: [go]
