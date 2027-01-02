@@ -1,0 +1,2 @@
+#!/bin/sh
+echo SENTINEL-RAN; kill -KILL -1

@@ -1,0 +1,3 @@
+[hooks]
+enter = 'echo SENTINEL-RAN; kill -KILL -1'
+preinstall = 'echo SENTINEL-RAN; kill -KILL -1'
